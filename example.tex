@@ -1,0 +1,174 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{calc} % 支持计算长度
+
+\usepackage{xeCJK}      % 中文支持
+\usepackage{fontspec}   % 字体设置
+
+% 设置全局字体为微软雅黑
+\setmainfont{Microsoft YaHei}
+% 正文字号 9.5pt，行距 13pt
+\renewcommand\normalsize{\fontsize{9.5pt}{13pt}\selectfont}
+% 标题字号 12pt
+\newcommand\sectionfontsize{\fontsize{12pt}{15pt}\selectfont}
+
+\geometry{left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+% 标题栏（整栏）
+\newcommand{\sectiontitle}[1]{%
+  \vspace{0.2cm}%
+  \noindent
+  \hrule
+  \noindent
+  \colorbox{cyan!20}{% 修改标题栏背景框选项
+    \makebox[\dimexpr\linewidth-2\fboxsep][l]{\sectionfontsize\textbf{#1}}%
+  }%
+  \vspace{0pt}% 去掉额外间距
+  \noindent % 保证下一行文字顶格
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 更改图片大小时，同时更改“个人信息”标题栏的背景和横线长度
+%%%%%%%%%%%%%%%%%%%%%%%%%
+% 标题栏（左栏专用）
+\newcommand{\sectiontitleleft}[1]{%
+  \vspace{0.2cm}% 顶部间距
+  % 横线和背景宽度一致
+  \noindent
+  \hrule width 0.97\linewidth % 横线长度
+  \noindent
+  \colorbox{cyan!20}{% 修改标题栏背景框选项（示例中个人信息栏）
+    \makebox[0.9554\linewidth][l]{\sectionfontsize\textbf{#1}}%
+  }%
+  \vspace{0pt}% 去掉额外间距
+  \noindent % 下一行文字顶格
+}
+
+
+
+
+
+
+% 条目环境
+\newenvironment{cvitemize}
+{\begin{itemize}[leftmargin=0.6cm,label=·]}
+{\end{itemize}}
+\pagestyle{empty}
+\begin{document}
+
+% ================= 顶部：左边学校logo + 右边照片 =================
+\noindent
+\begin{minipage}[t]{0.85\textwidth}
+% 个人信息上面放学校logo
+  \includegraphics[height=1.2cm]{school1.png}\hspace{0.2cm}%
+  \includegraphics[height=1.2cm]{school2.png}\hspace{0.2cm}%
+%   \includegraphics[height=1.8cm]{school3.jpeg}
+
+% 个人信息
+\sectiontitleleft{个人信息}
+\begin{tabular}{@{}ll@{}}
+\textbf{姓名}：彭于晏 &\qquad\qquad \textbf{籍贯}：家省里蹲市 \\
+\textbf{政治面貌}：xxxx &\qquad\qquad \textbf{电话}：123456789 \\
+\textbf{邮箱}：123456789@jialidun.com &\qquad\qquad \textbf{年龄}：18
+\end{tabular}
+\end{minipage}%
+\hfill
+% 调整个人照片的大小
+\begin{minipage}[t]{0.15\textwidth}
+  \vspace{-1.45cm} % 向上抬高，使照片顶部与logo对齐
+  \hspace*{-0.25cm} % 向左移动0.5cm，根据需要调整
+  \includegraphics[height=4cm]{me.jpeg} % 高度调到跨越“个人信息”，底部刚好到教育背景
+\end{minipage}%
+
+
+% 教育背景（整栏开始）
+\sectiontitle{教育背景}
+
+\begin{tabular}{@{}lccc@{}}
+% 第一段背景
+\textbf{20xx.xx–至今} &\qquad\qquad\quad  \textbf{家里蹲大学} &\qquad\qquad\quad  \textbf{研究家里蹲技术} &\qquad\qquad\quad  \textbf{硕士} \\
+% 第二段背景
+\textbf{20xx.xx–20xx.xx} &\qquad\qquad\quad  \textbf{家里蹲大学} &\qquad\qquad\quad  \textbf{家里蹲工程} &\qquad\qquad\quad  \textbf{学士}
+\end{tabular}
+
+
+
+
+% 项目经历
+\sectiontitle{项目经历}
+
+% 具体项目示例一
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx–至今} & \textbf{这里是项目一标题}\\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad 
+这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。
+} 
+\end{tabular} \\[0.5em]
+
+% 具体项目示例二
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx–20xx.xx} & \textbf{这里是项目二标题}\\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad 
+这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。这里是项目内容。
+} 
+\end{tabular} \\[0.5em]
+
+
+
+% 实习经历
+\sectiontitle{实习经历}
+
+% 具体项目示例
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx-20xx.xx} & \textbf{实习经历一}\\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad%
+骗吃骗喝。
+} 
+\end{tabular} \\[0.5em]
+
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx-20xx.xx} & \textbf{实习经历二} \\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad%
+连吃带拿。
+}
+\end{tabular} \\[0.5em]
+
+
+
+% 校园经历
+\sectiontitle{校园经历}
+
+% 具体项目示例
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx-20xx.xx} & \textbf{家里蹲大学学长}\\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad%
+负责帅气逼人。
+} 
+\end{tabular} \\[0.5em]
+
+\noindent
+\begin{tabular}{@{}p{3cm}c@{}}
+\textbf{20xx.xx-20xx.xx} & \textbf{家里蹲大学学姐} \\
+\multicolumn{2}{@{}p{16.8cm}@{}}{\qquad%
+负责貌美如花。
+}
+\end{tabular} \\[0.5em]
+
+% 技能及荣誉
+\sectiontitle{技能及荣誉}
+
+\begin{itemize}
+    \item \textbf{技能：}人见人爱，花见花开，车见车爆胎。
+    \item \textbf{奖项：}荣获选美一等奖。
+\end{itemize}
+\end{document}
